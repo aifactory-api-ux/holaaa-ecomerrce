@@ -1,0 +1,34 @@
+:root {
+  --color-primary: #6B4226;
+  --color-secondary: #C89F7B;
+  --color-accent: #A67C52;
+  --color-background: #F5F3F0;
+  --color-surface: #FFFFFF;
+  --color-text: #2D1B0E;
+  --color-error: #D7263D;
+  --color-success: #3EC300;
+  --color-warning: #FFB400;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}

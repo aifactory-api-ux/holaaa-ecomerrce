@@ -1,0 +1,78 @@
+_global:
+  db: off
+  log_level: info
+
+services:
+  - name: auth-service
+    url: http://auth-service:23001
+    routes:
+      - name: auth-login
+        strip_path: true
+        paths:
+          - /api/auth/login
+      - name: auth-register
+        strip_path: true
+        paths:
+          - /api/auth/register
+      - name: auth-me
+        strip_path: true
+        paths:
+          - /api/auth/me
+
+  - name: product-service
+    url: http://product-service:23002
+    routes:
+      - name: products
+        strip_path: true
+        paths:
+          - /api/products
+      - name: product-by-id
+        strip_path: true
+        paths:
+          - /api/products/(.+)
+
+  - name: cart-service
+    url: http://cart-service:23003
+    routes:
+      - name: cart
+        strip_path: true
+        paths:
+          - /api/cart
+      - name: cart-add
+        strip_path: true
+        paths:
+          - /api/cart/add
+      - name: cart-remove
+        strip_path: true
+        paths:
+          - /api/cart/remove
+
+  - name: order-service
+    url: http://order-service:23004
+    routes:
+      - name: orders
+        strip_path: true
+        paths:
+          - /api/orders
+      - name: order-by-id
+        strip_path: true
+        paths:
+          - /api/orders/(.+)
+      - name: orders-checkout
+        strip_path: true
+        paths:
+          - /api/orders/checkout
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        - "*"
+      methods:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+      headers:
+        - Authorization
+        - Content-Type
